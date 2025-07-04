@@ -1,7 +1,9 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import os
 st.set_page_config(page_title="Task Time Estimator", layout="wide")
+
 with st.sidebar:
     if st.button("Logout"):
         st.session_state.clear()
@@ -13,12 +15,12 @@ if "role" not in st.session_state or st.session_state["role"] not in ["manager",
 
 @st.cache_data
 def load_data():
-    data = pd.read_csv("backend/machine_log_with_weather_soil.csv")
+    data = pd.read_csv(os.path.join(os.path.dirname(__file__), "..", "backend", "machine_log_with_weather_soil.csv"))
     return data
 
 @st.cache_resource
 def load_model():
-    return joblib.load("backend/final_task_time_estimator.pkl")
+    return joblib.load(os.path.join(os.path.dirname(__file__), "..", "backend", "final_task_time_estimator.pkl"))
 
 
 data = load_data()
@@ -69,11 +71,51 @@ features['Soil Type_Silt'] = soil_counts.get('Silt', 0)
 
 X_input = pd.DataFrame([features])[model_features]
 
+with st.expander("Weather & Soil Conditions Considered", expanded=True):
+    st.markdown("These environmental conditions were factored into the prediction:")
+
+    st.write(f"**Temperature (C):** `{features['Temperature (C)']:.2f}`")
+    st.write(f"**Rainfall (mm):** `{features['Rainfall (mm)']:.2f}`")
+
+    soil_data = {
+        'Loam': features['Soil Type_Loam'],
+        'Peat': features['Soil Type_Peat'],
+        'Sandy': features['Soil Type_Sandy'],
+        'Silt': features['Soil Type_Silt'],
+    }
+
+    soil_df = pd.DataFrame.from_dict(soil_data, orient='index', columns=["Proportion (%)"]) * 100
+    soil_df.index.name = "Soil Type"
+    soil_df = soil_df.round(2).reset_index()
+
+    col1, col2, col3 = st.columns([1, 4, 1]) 
+    with col2:
+        st.dataframe(
+            soil_df.style.set_table_styles([
+                {"selector": "th", "props": [("text-align", "center")]},
+                {"selector": "td", "props": [("text-align", "center")]}
+            ]),
+            height=200,  
+            use_container_width=True
+        )
+
+
+
 
 if st.button("Predict Time"):
     predicted_time = model.predict(X_input)[0]
     st.subheader("Estimated Time for Task")
-    st.success(f"Estimated time to complete **{task_type}**: **{predicted_time:.2f} hours**")
+    st.markdown(
+    f"""
+    <div style="background-color:#dff0d8; padding:20px; text-align:center;">
+        <h2 style="color:#3c763d;">
+            Estimated Time for <u>{task_type}</u>: <b>{predicted_time:.2f} hours</b>
+        </h2>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
 
     with st.expander("See details of average features used"):
         st.write(X_input.T.rename(columns={0: "Value"}))

@@ -1,6 +1,11 @@
 from pymongo import MongoClient
 import pandas as pd
 
+import os
+import certifi
+
+os.environ["SSL_CERT_FILE"] = certifi.where()
+
 client = MongoClient("mongodb+srv://teamuser:password123team@cluster0.5wrc8bf.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0")
 db = client["task_dashboard"]
 
