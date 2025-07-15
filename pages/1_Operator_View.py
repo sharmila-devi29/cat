@@ -118,6 +118,6 @@ for idx, row in tasks.iterrows():
     with col3:
         st.write(f"Type: {task_type}")
     with col4:
-        st.write(f"Predicted: {predicted_time:.2f} hrs")
+        st.write(f"Estimated: {predicted_time:.2f} hrs")
 
 st.divider()

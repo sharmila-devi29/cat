@@ -32,16 +32,23 @@ def root():
 
 @app.post("/login")
 def login(username: str, password: str):
+    # FIRST TRY: from operators.csv
+    try:
+        operators_df = pd.read_csv("operators.csv")
+        operator_row = operators_df[
+            (operators_df["username"] == username) & (operators_df["password"] == password)
+        ]
+        if not operator_row.empty:
+            operator_data = operator_row.iloc[0]
+            return {
+                "role": "operator",
+                "operator_id": operator_data["operator_id"],
+                "name": operator_data["name"]
+            }
+    except Exception as e:
+        print(f"Error reading operators.csv: {e}")
 
-    operator = operators_collection.find_one({"username": username, "password": password})
-    if operator:
-        return {
-            "role": "operator",
-            "operator_id": operator["operator_id"],
-            "name": operator["name"]
-        }
-
-  
+    # THEN TRY: from managers.csv
     try:
         managers_df = pd.read_csv("managers.csv")
         manager_row = managers_df[
@@ -58,6 +65,7 @@ def login(username: str, password: str):
         print(f"Error reading managers.csv: {e}")
 
     raise HTTPException(status_code=401, detail="Invalid username or password")
+
 
 @app.get("/tasks/{operator_id}")
 def get_tasks(operator_id: str):

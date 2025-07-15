@@ -1,0 +1,11 @@
+Machine ID,Fuel Used (L),Load Cycles,Idling Time (min),Seatbelt Status,Safety Alert Triggered,Efficiency Score,Idle Ratio,Safety Score
+EXC001,3.5,2,60,Unfastened,Yes,0.58,0.038,40
+EXC002,4.8,7,15,Fastened,No,1.46,0.012,100
+EXC003,2.9,1,55,Unfastened,Yes,0.34,0.035,35
+EXC004,6.1,10,20,Fastened,No,1.65,0.014,95
+EXC005,2.4,1,52,Unfastened,No,0.41,0.04,45
+EXC006,5.5,12,18,Fastened,No,2.18,0.01,100
+EXC007,2.1,2,65,Fastened,No,0.95,0.045,55
+EXC008,4.0,3,45,Unfastened,Yes,0.75,0.035,30
+EXC009,3.2,4,10,Fastened,No,1.25,0.008,98
+EXC010,6.5,5,70,Unfastened,Yes,0.77,0.042,20

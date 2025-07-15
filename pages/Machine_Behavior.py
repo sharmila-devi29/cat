@@ -104,7 +104,7 @@ df["Why"] = df.apply(explain_issues, axis=1)
 timestamp_now = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
 df["Timestamp"] = timestamp_now
 
-st.subheader("📊 Prediction Results")
+st.subheader(" Prediction Results")
 st.dataframe(df[[
     "Timestamp", "Machine ID", "Fuel Used (L)", "Load Cycles", "Idling Time (min)",
     "Efficiency Score", "Idle Ratio", "Safety Score",
@@ -117,7 +117,7 @@ for _, row in df.iterrows():
     df.loc[df["Machine ID"] == row["Machine ID"], "Timestamp"] = timestamp_now
 
     if row["Predicted Label"] == 1:
-        st.warning(f"⚠️ [Time: {timestamp_now}] Machine {row['Machine ID']} → {row['Behavior Status']} → {row['Why']}")
+        st.warning(f" [Time: {timestamp_now}] Machine {row['Machine ID']} → {row['Behavior Status']} → {row['Why']}")
         incident = {
             "timestamp": datetime.utcnow(),
             "Machine ID": row["Machine ID"],
@@ -130,7 +130,7 @@ for _, row in df.iterrows():
         }
         incident_collection.insert_one(incident)
     else:
-        st.success(f"✅ [Time: {timestamp_now}] Machine {row['Machine ID']} → {row['Behavior Status']}")
+        st.success(f" [Time: {timestamp_now}] Machine {row['Machine ID']} → {row['Behavior Status']}")
 
 
 
